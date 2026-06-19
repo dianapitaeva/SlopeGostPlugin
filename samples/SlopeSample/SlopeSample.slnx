@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/SlopeSample.Core/SlopeSample.Core.csproj" />
+  <Project Path="src/SlopeSample.Revit/SlopeSample.Revit.csproj" />
+  <Project Path="tests/SlopeSample.Core.Tests/SlopeSample.Core.Tests.csproj" />
+</Solution>

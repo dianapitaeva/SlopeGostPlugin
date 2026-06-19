@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- ЧИСТОЕ ЯДРО: обычный net8.0, БЕЗ ссылки на RevitAPI.dll.
+         Так логику можно тестировать обычным xUnit без запущенного Revit. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+</Project>

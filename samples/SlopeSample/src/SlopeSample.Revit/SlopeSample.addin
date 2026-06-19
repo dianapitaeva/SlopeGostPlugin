@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>SlopeSample</Name>
+    <Assembly>SlopeSample.Revit.dll</Assembly>
+    <FullClassName>SlopeSample.Revit.SlopeSampleApp</FullClassName>
+    <ClientId>F0E8D17D-B755-47B0-8FF4-D7B15C298E92</ClientId>
+    <VendorId>RAMBIM</VendorId>
+    <VendorDescription>RAM-BIM</VendorDescription>
+  </AddIn>
+</RevitAddIns>

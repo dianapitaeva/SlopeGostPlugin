@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <SelfContained>false</SelfContained>
+    <!-- Копируем результат в папку аддинов Revit при сборке. -->
+    <OutputPath>$(AppData)\Autodesk\Revit\Addins\2026\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Revit API. Private=false / ExcludeAssets=runtime — чтобы RevitAPI.dll и
+         RevitAPIUI.dll НЕ копировались в output (иначе конфликт версий при загрузке). -->
+    <PackageReference Include="Autodesk.Revit.Sdk.Refs.2026" Version="1.2.0">
+      <ExcludeAssets>runtime</ExcludeAssets>
+      <Private>false</Private>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Тонкая обёртка зависит от чистого ядра. -->
+    <ProjectReference Include="..\SlopeSample.Core\SlopeSample.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Манифест ОБЯЗАТЕЛЬНО копируется рядом с DLL — без него Revit не загрузит плагин. -->
+    <None Include="SlopeSample.addin" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
