@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <AssemblyName>SlopeGostPlugin</AssemblyName>
+    <RootNamespace>SlopeGostPlugin</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Revit не поддерживает self-contained, обязательно false -->
+    <SelfContained>false</SelfContained>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <!-- Копируем DLL прямо в папку Revit Addins при сборке Debug -->
+    <OutputPath>$(AppData)\Autodesk\Revit\Addins\2026\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Autodesk.Revit.Sdk.Refs.2026" Version="1.2.0" />
+  </ItemGroup>
+ 
+</Project>

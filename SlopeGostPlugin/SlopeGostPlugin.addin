@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+
+	<AddIn Type="Application">
+		<Name>SlopeGostPlugin</Name>
+		<Assembly>SlopeGostPlugin.dll</Assembly>
+		<FullClassName>SlopeGostPlugin.SlopeGostApp</FullClassName>
+		<ClientId>F61210BE-DE94-4007-89CB-FF534232DEA9</ClientId>
+		<VendorId>YOUR_VENDOR_ID</VendorId>
+		<VendorDescription>Ваша организация</VendorDescription>
+	</AddIn>
+
+</RevitAddIns>
