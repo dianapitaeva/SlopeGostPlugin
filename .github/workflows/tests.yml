@@ -1,0 +1,24 @@
+name: tests
+
+# Когда запускать: на каждый push и каждый Pull Request.
+on:
+  push:
+  pull_request:
+
+jobs:
+  core-tests:
+    name: SlopeSample.Core tests
+    runs-on: ubuntu-latest        # бесплатная Linux-виртуалка от GitHub
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      # Гоняем ТОЛЬКО чистое ядро — ему Revit не нужен, собирается на Linux.
+      # Revit-плагин на CI не собрать (нужен Windows + Revit SDK) — это нормально.
+      - name: Run Core tests
+        run: dotnet test samples/SlopeSample/tests/SlopeSample.Core.Tests/SlopeSample.Core.Tests.csproj --verbosity normal
